@@ -7,8 +7,8 @@ nextbusjs is a reasonable interface to the NextBus API written in Javascript.  I
 Route and stop queries are run with the `routePredict` and `stopPredict` functions.  They look like this:
 
 ```javascript
-function routePredict(route, direction, callback, units)
-function stopPredict(stop, direction, callback, units)
+function routePredict (route, direction, callback, units)
+function stopPredict (stop, direction, callback, units)
 ```
 
 These functions return an array of objects.  Each object in the array is a single route or a single stop.  It will have a `title` property and a `predictions` property.  The `predictions` property will be an array of numbers or an array of objects if `both` is specified for the units.
@@ -171,7 +171,7 @@ nextbusjs can attempt to detect what stops are near a lat / lon using geohashing
 function closestStops (lat, lon, num, accuracy)
 ```
 
-`num` is the number of stops you want returned.  The accuracy is the minimum number of geohash characters which match.  This will return an object of stop names mapped to accuracy:
+`num` is the number of stops you want returned.  The accuracy is the minimum number of geohash characters which match.  This query will be run against the 'active' data, if it has been loaded with guessActive. This will return an object of stop names mapped to accuracy:
 
 ```javascript
 { 'Werblin Back Entrance': 6,
