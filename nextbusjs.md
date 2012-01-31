@@ -90,3 +90,75 @@ The guessActive function will attempt to guess which routes and stops are active
 6. Return the lists of assumed running stops.
 
 This can be used to compile a list of _probably_ running stops and routes.  If you're displaying a user a list of stops and routes, you can use this to guess which are active.  The algorithm may be wrong, though it is unlikely; so, be sure to allow the user to toggle the display of assumed-inactive routes.
+
+The function looks like this:
+
+```javascript
+function guessActive (accuracy, callback)
+```
+
+If accuracy is falsy, it is assumed to be 4. This is the number of random stops which are chosen.  The last two stops are always chosen.
+
+The callback function is called with an object with two properties: `routes` and `stops`.  It looks like this:
+
+```javascript
+{ routes:                                                                     
+   [ { tag: 'a', title: 'A' },
+     { tag: 'b', title: 'B' },
+     { tag: 'c', title: 'C' },
+     { tag: 'ee', title: 'EE' },
+     { tag: 'f', title: 'F' },
+     { tag: 'h', title: 'H' },
+     { tag: 'lx', title: 'LX' },
+     { tag: 'w1', title: 'New Brunsquick 1 Shuttle' },
+     { tag: 'w2', title: 'New Brunsquick 2 Shuttle' },
+     { tag: 'rexb', title: 'REX B' },
+     { tag: 'rexl', title: 'REX L' } ],
+  stops: 
+   [ { title: 'Allison Road Classrooms',
+       geoHash: 'dr5n9904g74qm8n' },
+     { title: 'Bravo Supermarket',
+       geoHash: 'dr5n650x2u26hgn' },
+     { title: 'Buell Apartments',
+       geoHash: 'dr5n98y28hyu05z' },
+     { title: 'Food Sciences Building',
+       geoHash: 'dr5n60vwdpxz9hy' },
+     { title: 'Liberty Street',
+       geoHash: 'dr5n3gxfr067c9p' },
+     { title: 'Library of Science',
+       geoHash: 'dr5n93xdhrhym1m' },
+     { title: 'Livingston Health Center',
+       geoHash: 'dr5nd10d7u4f2pq' },
+     { title: 'Livingston Plaza',
+       geoHash: 'dr5nd177z7348nc' },
+     { title: 'Livingston Student Center',
+       geoHash: 'dr5nd1jp4prxtw0' },
+     { title: 'Nursing School',
+       geoHash: 'dr5n3gg2kf9fzqw' },
+     { title: 'Paterson Street',
+       geoHash: 'dr5n3gz9k0e7258' },
+     { title: 'Public Safety Building North',
+       geoHash: 'dr5n64d392w252w' },
+     { title: 'Public Safety Building South',
+       geoHash: 'dr5n646w1m1v1re' },
+     { title: 'Rutgers Student Center',
+       geoHash: 'dr5n3v3te15sj2t' },
+     { title: 'Science Building',
+       geoHash: 'dr5n990v1bfq7qm' },
+     { title: 'Visitor Center',
+       geoHash: 'dr5n3xd3z982508' },
+     { title: 'Werblin Back Entrance',
+       geoHash: 'dr5n984y3vrszwh' },
+     { title: 'Werblin Main Entrance',
+       geoHash: 'dr5n985ysdyzbkw' },
+     { title: 'Zimmerli Arts Museum',
+       geoHash: 'dr5n3uwzbhsuzx5' } ] }
+```
+
+The stops are sorted alphabetically for your convenience.  This data is stored internally in the object and can be ferried about, then set with the function
+
+```javascript
+function setActive (active)
+```
+
+where `active` is the object returned by guessActive.
