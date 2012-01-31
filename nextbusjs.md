@@ -1,3 +1,5 @@
+# nextbusjs
+
 # Introduction
 
 nextbusjs is a reasonable interface to the NextBus API written in Javascript.  It works around a number of known issues with the service, allowing queries on routes and stops without the need for stopIds.  It can gather the route and stop information and cache it, then perform queries based on this cached data.  The cache can be ferried about, perhaps from a server to a client, in order to reduce loading time on the client interface.
