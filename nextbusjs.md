@@ -178,3 +178,5 @@ function closestStops (lat, lon, num, accuracy)
   'Hill Center': 6,
   'Buell Apartments': 6 }
 ```
+
+Please don't hesitate to contact me with feature requests or bug reports.  Thanks for checking out nextbusjs.
