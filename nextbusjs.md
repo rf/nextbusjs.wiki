@@ -162,3 +162,19 @@ function setActive (active)
 ```
 
 where `active` is the object returned by guessActive.
+
+## Closest Stops Calculation
+
+nextbusjs can attempt to detect what stops are near a lat / lon using geohashing.  This isn't a very precise algorithm; it simply does string matching using the geohash.  See `geohash.js` for the algorithm.
+
+```javascript
+function closestStops (lat, lon, num, accuracy)
+```
+
+`num` is the number of stops you want returned.  The accuracy is the minimum number of geohash characters which match.  This will return an object of stop names mapped to accuracy:
+
+```javascript
+{ 'Werblin Back Entrance': 6,
+  'Hill Center': 6,
+  'Buell Apartments': 6 }
+```
