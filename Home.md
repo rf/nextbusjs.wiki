@@ -85,7 +85,7 @@ The guessActive function will attempt to guess which routes and stops are active
 1. Run a vehicleLocations query to find which routes are active.
 2. Assume that every route with a running bus is active.
 3. Assume that every stop on every running route is running.
-4. Return the lists of assumed running stops.
+4. Return the lists of assumed running stops & routes.
 
 This can be used to compile a list of _likely_ running stops and routes.  If you're displaying a user a list of stops and routes, you can use this to guess which are active.  The algorithm may be wrong, though it is unlikely; so, be sure to allow the user to toggle the display of assumed-inactive routes.
 
